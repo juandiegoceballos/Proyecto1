@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Documentos - Sistema Jurídico</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/plantillas.css">
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard-header">
+            <div class="user-info" id="user-info">
+                <!-- Se llenará dinámicamente -->
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html">🏠 Dashboard</a></li>
+                    <li><a href="plantillas.html">📋 Plantillas</a></li>
+                    <li data-role="ABOGADO"><a href="normativa.html">⚖️ Normativa</a></li>
+                    <li data-role="ADMINISTRADOR"><a href="reportes.html">📊 Reportes</a></li>
+                    <li><a href="anexos.html">📎 Anexos</a></li>
+                    <li><a href="#" onclick="logout()">🚪 Salir</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="content-card">
+            <h2>📝 Generador de Documentos</h2>
+            <p>Complete el formulario para generar su documento jurídico personalizado.</p>
+            
+            <div id="plantilla-info" style="background: var(--background-color); padding: 1rem; border-radius: 0.5rem; margin: 1rem 0;">
+                <!-- Información de la plantilla seleccionada -->
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h3>Formulario de Datos</h3>
+            <form id="document-form" class="dynamic-form">
+                <!-- El formulario se generará dinámicamente -->
+            </form>
+            
+            <div style="margin-top: 2rem;">
+                <button type="button" class="btn btn-primary" onclick="generateDocument()">
+                    📄 Generar Documento PDF
+                </button>
+                <button type="button" class="btn btn-success" onclick="generateDocument('DOCX')">
+                    📄 Generar Documento DOCX
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='plantillas.html'">
+                    ← Volver al Catálogo
+                </button>
+            </div>
+        </div>
+
+        <div id="loading" class="hidden" style="text-align: center; padding: 2rem;">
+            <p>Generando documento...</p>
+        </div>
+
+        <div id="error-message" class="error-message"></div>
+        <div id="success-message" class="success-message"></div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/generador.js"></script>
+</body>
+</html>

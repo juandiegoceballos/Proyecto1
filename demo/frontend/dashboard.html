@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema Jurídico Educativo</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard-header">
+            <div class="user-info" id="user-info">
+                <!-- Se llenará dinámicamente -->
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html" class="active">🏠 Dashboard</a></li>
+                    <li><a href="plantillas.html">📋 Plantillas</a></li>
+                    <li data-role="ABOGADO"><a href="normativa.html">⚖️ Normativa</a></li>
+                    <li data-role="ADMINISTRADOR"><a href="reportes.html">📊 Reportes</a></li>
+                    <li><a href="anexos.html">📎 Anexos</a></li>
+                    <li><a href="#" onclick="logout()">🚪 Salir</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="content-card">
+            <h2>Panel de Control</h2>
+            <p>Bienvenido al Sistema Jurídico Educativo. Aquí puedes gestionar documentos legales, consultar normativa y generar reportes.</p>
+        </div>
+
+        <div class="content-card">
+            <h3>📊 Estadísticas Rápidas</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div style="background: var(--background-color); padding: 1rem; border-radius: 0.5rem; text-align: center;">
+                    <h4 id="consultas-restantes">-</h4>
+                    <p>Consultas Restantes</p>
+                </div>
+                <div style="background: var(--background-color); padding: 1rem; border-radius: 0.5rem; text-align: center;">
+                    <h4 id="fecha-vencimiento">-</h4>
+                    <p>Fecha de Vencimiento</p>
+                </div>
+                <div style="background: var(--background-color); padding: 1rem; border-radius: 0.5rem; text-align: center;">
+                    <h4 id="plantillas-disponibles">-</h4>
+                    <p>Plantillas Disponibles</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h3>🚀 Accesos Rápidos</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <a href="plantillas.html" class="btn btn-primary" style="text-align: center;">
+                    📋 Generar Documento
+                </a>
+                <a href="anexos.html" class="btn btn-primary" style="text-align: center;">
+                    📎 Cargar Anexo
+                </a>
+                <a href="normativa.html" class="btn btn-primary" data-role="ABOGADO" style="text-align: center;">
+                    ⚖️ Gestionar Normativa
+                </a>
+                <a href="reportes.html" class="btn btn-primary" data-role="ADMINISTRADOR" style="text-align: center;">
+                    📊 Ver Reportes
+                </a>
+            </div>
+        </div>
+
+        <div id="loading" class="hidden" style="text-align: center; padding: 2rem;">
+            <p>Cargando...</p>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

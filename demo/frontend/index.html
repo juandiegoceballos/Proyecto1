@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - Sistema Jurídico Educativo</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-card">
+            <h1>🏛️ Sistema Jurídico Educativo</h1>
+            
+            <div class="tab-buttons">
+                <button class="tab-button active" onclick="showTab('login')">Iniciar Sesión</button>
+                <button class="tab-button" onclick="showTab('register')">Registrarse</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-tab" class="tab-content active">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email:</label>
+                        <input type="email" id="login-email" name="emailInstitucional" required placeholder="usuario@ejemplo.com">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-tab" class="tab-content">
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-email">Email:</label>
+                        <input type="email" id="register-email" name="emailInstitucional" required placeholder="usuario@ejemplo.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-rol">Rol:</label>
+                        <select id="register-rol" name="rol" required>
+                            <option value="">Seleccione un rol</option>
+                            <option value="RECTOR">Rector</option>
+                            <option value="ABOGADO">Abogado</option>
+                            <option value="ADMINISTRADOR">Administrador</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-institucion">Institución:</label>
+                        <input type="text" id="register-institucion" name="institucion" required placeholder="Universidad Nacional">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-secretaria">Secretaría:</label>
+                        <input type="text" id="register-secretaria" name="secretaria" required placeholder="Secretaría de Educación">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-membresia">Tipo de Membresía:</label>
+                        <select id="register-membresia" name="tipoMembresia" required>
+                            <option value="">Seleccione membresía</option>
+                            <option value="GRATUITA">Gratuita (20 consultas/mes)</option>
+                            <option value="INSTITUCIONAL">Institucional (2000 consultas/mes)</option>
+                            <option value="PREMIUM">Premium (10000 consultas/mes)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Registrarse</button>
+                </form>
+            </div>
+
+            <div id="error-message" class="error-message"></div>
+            <div id="success-message" class="success-message"></div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+</html>

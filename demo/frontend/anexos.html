@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Anexos - Sistema Jurídico</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/anexos.css">
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard-header">
+            <div class="user-info" id="user-info">
+                <!-- Se llenará dinámicamente -->
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html">🏠 Dashboard</a></li>
+                    <li><a href="plantillas.html">📋 Plantillas</a></li>
+                    <li data-role="ABOGADO"><a href="normativa.html">⚖️ Normativa</a></li>
+                    <li data-role="ADMINISTRADOR"><a href="reportes.html">📊 Reportes</a></li>
+                    <li><a href="anexos.html" class="active">📎 Anexos</a></li>
+                    <li><a href="#" onclick="logout()">🚪 Salir</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="content-card">
+            <div class="page-header">
+                <h2>Mis Anexos</h2>
+                <button id="uploadBtn" class="btn btn-primary">Subir Anexo</button>
+            </div>
+
+            <div class="filters">
+                <div class="form-group">
+                    <input type="text" id="searchInput" placeholder="Buscar por nombre...">
+                </div>
+            </div>
+
+            <div id="documentosList" class="documentos-grid">
+                <!-- Documentos will be loaded here -->
+            </div>
+        </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Subir Anexo</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="uploadForm" class="modal-body">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-placeholder">
+                        <svg width="48" height="48" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                            <path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708l3-3z"/>
+                        </svg>
+                        <p>Arrastra aquí tu archivo o haz clic para seleccionar</p>
+                        <small>Formatos permitidos: PDF, DOCX, DOC, XLSX, XLS (Máx. 10MB)</small>
+                    </div>
+                    <input type="file" id="fileInput" accept=".pdf,.docx,.doc,.xlsx,.xls" style="display: none;">
+                </div>
+
+                <div id="fileInfo" class="file-info" style="display: none;">
+                    <div class="file-preview">
+                        <div class="file-icon" id="fileIcon"></div>
+                        <div class="file-details">
+                            <div class="file-name" id="fileName"></div>
+                            <div class="file-size" id="fileSize"></div>
+                        </div>
+                        <button type="button" class="btn-remove" id="removeFile">×</button>
+                    </div>
+                </div>
+
+                <div class="form-actions" style="margin-top: 1rem;">
+                    <button type="button" class="btn btn-secondary" id="cancelUpload">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="submitUpload">Subir Anexo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Modal -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="viewTitle">Detalles del Anexo</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="viewContent">
+                <!-- Content will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="closeViewBtn">Cerrar</button>
+                <a href="#" class="btn btn-primary" id="downloadBtn" target="_blank">Descargar</a>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/anexos.js"></script>
+</body>
+</html>

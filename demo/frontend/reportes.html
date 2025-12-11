@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - Sistema Jurídico Educativo</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard-header">
+            <div class="user-info" id="user-info">
+                <!-- Se llenará dinámicamente -->
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html">🏠 Dashboard</a></li>
+                    <li><a href="plantillas.html">📋 Plantillas</a></li>
+                    <li data-role="ABOGADO"><a href="normativa.html">⚖️ Normativa</a></li>
+                    <li data-role="ADMINISTRADOR"><a href="reportes.html" class="active">📊 Reportes</a></li>
+                    <li><a href="anexos.html">📎 Anexos</a></li>
+                    <li><a href="#" onclick="logout()">🚪 Salir</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="content-card">
+            <div class="page-header">
+                <h2>Panel de Reportes</h2>
+                <p>Estadísticas de uso del sistema</p>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-icon usuarios">
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/>
+                        </svg>
+                    </div>
+                    <div class="summary-content">
+                        <h3 id="totalUsuarios">0</h3>
+                        <p>Total Instituciones</p>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon documentos">
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H4zm0 1h8a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/>
+                        </svg>
+                    </div>
+                    <div class="summary-content">
+                        <h3 id="totalDocumentos">0</h3>
+                        <p>Total Consultas</p>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon plantillas">
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3z"/>
+                        </svg>
+                    </div>
+                    <div class="summary-content">
+                        <h3 id="totalPlantillas">0</h3>
+                        <p>Tipos de Documentos</p>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon membresia">
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.283.95l-3.523 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                        </svg>
+                    </div>
+                    <div class="summary-content">
+                        <h3 id="totalMembresias">0</h3>
+                        <p>Total Documentos por Tema</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Consultas por Institución</h3>
+                    <canvas id="documentosChart" width="400" height="200"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Temas Más Consultados</h3>
+                    <canvas id="usuariosChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+
+            <!-- Detailed Tables -->
+            <div class="tables-section">
+                <div class="table-container">
+                    <h3>Consultas por Institución</h3>
+                    <div class="table-wrapper">
+                        <table id="usuariosTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Institución</th>
+                                    <th>Tipo</th>
+                                    <th>Cantidad Consultas</th>
+                                    <th>Ranking</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h3>Temas Más Consultados</h3>
+                    <div class="table-wrapper">
+                        <table id="plantillasTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Tipo de Documento</th>
+                                    <th>Categoría</th>
+                                    <th>Cantidad</th>
+                                    <th>Ranking</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/reportes.js"></script>
+</body>
+</html>
