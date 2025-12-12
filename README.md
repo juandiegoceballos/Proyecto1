@@ -171,3 +171,7 @@ R: Sigue la sección "Demo en Vivo" en RESUMEN_EJECUTIVO.md.
 ---
 
 **¡Buena suerte con tu presentación!** 🎓
+Adjunto imagenes de algunas clases del codigo
+<img width="1113" height="679" alt="image" src="https://github.com/user-attachments/assets/3d07cc93-7f29-419a-944b-e4effdfad5b0" />
+
+<img width="1127" height="682" alt="image" src="https://github.com/user-attachments/assets/35b2ffd6-45bb-41dd-9630-8e69375eab16" />
